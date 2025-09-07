@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Requirements Table — ACS Project</title>
+    <style>
+        :root {
+            --bg: #f6f9fc;
+            --card: #ffffff;
+            --accent: #0b5f9b;
+            --muted: #6b7280;
+            --row-alt: #fbfdff;
+            --success: #1e7e34;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            color: #0b2b3a;
+        }
+
+        .wrap {
+            max-width: 1300px;
+            margin: 28px auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        .title {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 65px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0b5f9b, #47b0ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 6px 18px rgba(11, 95, 155, 0.12);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        p.subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e6eef8;
+            padding: 6px 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(15, 47, 80, 0.03)
+        }
+
+        .search input {
+            border: 0;
+            outline: none;
+            width: 260px;
+            font-size: 14px
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .btn.secondary {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid #d6e8fb
+        }
+
+        .toggles {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .toggle-btn {
+            background: #fff;
+            border-radius: 6px;
+            padding: 6px 8px;
+            border: 1px solid #e6eef8;
+            cursor: pointer;
+            color: #0b5f9b;
+            font-weight: 600
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 8px 30px rgba(11, 47, 80, 0.04);
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px
+        }
+
+        thead tr {
+            background: linear-gradient(90deg, var(--accent), #2b8fd6);
+            color: #fff
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            z-index: 2
+        }
+
+        tbody tr {
+            background: var(--row-alt)
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fff
+        }
+
+        td,
+        th {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9f3fb;
+            vertical-align: top
+        }
+
+        td.id {
+            width: 90px;
+            font-weight: 700;
+            color: #083246
+        }
+
+        td.cat {
+            width: 220px;
+            color: #0e4d6b;
+            font-size: 13px
+        }
+
+        td.req {
+            font-size: 14px;
+            color: #083246
+        }
+
+        td.iter {
+            width: 64px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--muted)
+        }
+
+        tr:hover td {
+            background: linear-gradient(90deg, rgba(11, 95, 155, 0.03), rgba(11, 95, 155, 0.01))
+        }
+
+        .legend {
+            margin-top: 10px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e6eef8
+        }
+
+        .chip .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .dot-i1 {
+            background: #0b5f9b
+        }
+
+        .dot-i2 {
+            background: #1e7e34
+        }
+
+        .dot-i3 {
+            background: #b35a00
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .export {
+            margin-left: 8px;
+            background: #0b5f9b;
+            color: #fff;
+            border: 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        @media (max-width:900px) {
+            .search input {
+                width: 140px
+            }
+
+            .wrap {
+                padding: 12px
+            }
+
+            thead th {
+                font-size: 12px
+            }
+
+            td.req {
+                font-size: 13px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+            <div class="title">
+                <div class="logo">AOOP</div>
+                <div>
+                    <h1>Requirements — AOOP by ALEA</h1>
+                    <p class="subtitle">Table designed by BesTel</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" style="opacity:0.7">
+                        <path fill="#0b5f9b"
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM4 9.5C4 6.46 6.46 4 9.5 4S15 6.46 15 9.5 12.54 15 9.5 15 4 12.54 4 9.5z" />
+                    </svg>
+                    <input id="filterBox" placeholder="Search ID or requirement..." />
+                </div>
+                <button class="btn" onclick="exportCSV()">Export CSV</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <table id="reqTable" aria-label="Requirements table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th>Requirement</th>
+                        <th class="col-I1">I1</th>
+                        <th class="col-I2">I2</th>
+                        <th class="col-I3">I3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Full table rows -->
+                    <!-- REMOTE MANAGEMENT -->
+                    <tr>
+                        <td class="id">RM</td>
+                        <td class="cat">REMOTE MANAGEMENT</td>
+                        <td class="req"></td>
+                        <td class="iter"> </td>
+                        <td class="iter"> </td>
+                        <td class="iter"> </td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">RM1</td>
+                        <td class="cat">Common Core Features (TR-069 &amp; TR-369)</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.1</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Device onboarding and inventory management</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.2</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Remote configuration and parameter management</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.3</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Firmware and software upgrade management (EXCLUDING campaigns and rollback)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.3.1</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Firmware and software upgrade management (INCLUDING campaigns and rollback)</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.4</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Diagnostics and troubleshooting (ping, traceroute, speed tests)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.5</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Mass device management and group operations</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.6</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Backup and restore of device configurations</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.7</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Security: authentication, authorization, encryption, tampering prevention</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.8</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Monitoring of device status, health, and KPIs</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.9</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Integration with external systems via Northbound Interfaces (NBI) / APIs</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM1.10</td>
+                        <td class="cat">Common Core Features</td>
+                        <td class="req">Support for devices behind NAT (STUN / XMPP for TR-069)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <!-- TR-069 -->
+                    <tr>
+                        <td class="id">RM2</td>
+                        <td class="cat">TR-069 (CWMP) Specific Features</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.1</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Device (CPE) initiates connection to ACS; session closes after completion</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.2</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Zero-Touch Provisioning (automatic configuration on first connect)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.3</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Scheduled device reporting to ACS for status updates & event notifications</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.4</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Support for UDP Connection Requests (STUN) and XMPP for NAT traversal</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.5</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Read/write access to standardized data models (TR-098, TR-181)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.6</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Support for TR-143 diagnostics (download/upload, ping, traceroute)</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.7</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Apply and enforce configuration or security policies across devices</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM2.8</td>
+                        <td class="cat">TR-069</td>
+                        <td class="req">Management of device-generated events (firmware success/failure, connectivity
+                            loss)</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <!-- TR-369 -->
+                    <tr>
+                        <td class="id">RM3</td>
+                        <td class="cat">TR-369 (USP) Specific Features</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.0</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Persistent sessions using MQTT</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.1</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Persistent sessions using WebSockets, CoAP, STOMP</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.2</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Devices can be managed by multiple controllers simultaneously</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.3</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Bulk data collection, continuous/on-demand monitoring, instant troubleshooting
+                        </td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.4</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Fine-grained control: app/container management & IoT integrations</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.5</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Stronger built-in security for authentication, authorization, data protection
+                        </td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.6</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Real-time quality monitoring and analytics for proactive service assurance</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.7</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Smart Home &amp; IoT support (ZigBee, Z-Wave, MQTT)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.8</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Optimized for large-scale, high-frequency monitoring with reduced overhead</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">RM3.9</td>
+                        <td class="cat">TR-369</td>
+                        <td class="req">Open standards for multi-vendor integration</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <!-- FIRMWARE UPDATE -->
+                    <tr>
+                        <td class="id">FU</td>
+                        <td class="cat">FIRMWARE UPDATE</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU1</td>
+                        <td class="cat">Firmware Selection &amp; Rule Management</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU1.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Ability to upload and manage multiple firmware versions within the ACS</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU1.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Creation of firmware update rules for ONT models and device profiles</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU1.3</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Rules linkable to device types and profiles</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU2</td>
+                        <td class="cat">Device Targeting and Scheduling</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU2.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Define which ONTs are eligible for upgrade</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU2.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Support scheduling upgrades during maintenance windows</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU2.3</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Enable/disable firmware update rules</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU3</td>
+                        <td class="cat">Upgrade Execution and Monitoring</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU3.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Real-time monitoring of the upgrade process</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU3.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Logging and reporting for audits and troubleshooting</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU4</td>
+                        <td class="cat">Security and Integrity</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU4.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Secure firmware transfer protocols (HTTPS)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU4.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Authentication/Authorization for ACS administrators</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU4.3</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Firmware file verification (checksums/digital signatures)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU5</td>
+                        <td class="cat">Rollback and Recovery</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU5.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Mechanisms to revert to a previous firmware version</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU5.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Backup and restore ONT configurations</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU6</td>
+                        <td class="cat">Compliance and Compatibility</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU6.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Ensure TR-069/TR-181 standards support</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU6.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Dual-stack (IPv4/IPv6) support</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU7</td>
+                        <td class="cat">User Notification & Control</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU7.1</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Notify users/administrators before and after the upgrade</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU7.2</td>
+                        <td class="cat">Firmware Update</td>
+                        <td class="req">Manual override to pause/resume/cancel upgrade</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU8</td>
+                        <td class="cat">Firmware Upgrade Workflow</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.1</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Upload Firmware: admin uploads new firmware to ACS</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.2</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Define Update Rules</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.3</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Initiate Upgrade: ACS pushes upgrade to targeted ONTs</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.4</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Monitor Progress: ACS dashboard shows upgrade status</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.5</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Validate & Rollback</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU8.6</td>
+                        <td class="cat">Firmware Workflow</td>
+                        <td class="req">Log & Report</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">FU9</td>
+                        <td class="cat">Security Best Practices</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU9.1</td>
+                        <td class="cat">Firmware Security</td>
+                        <td class="req">Always use encrypted channels (HTTPS)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU9.2</td>
+                        <td class="cat">Firmware Security</td>
+                        <td class="req">Ensure firmware images are signed and verified</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">FU9.3</td>
+                        <td class="cat">Firmware Security</td>
+                        <td class="req">Limit upgrade permissions to trusted admins</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <!-- DEVICE MONITORING -->
+                    <tr>
+                        <td class="id">DM</td>
+                        <td class="cat">DEVICE MONITORING</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM1</td>
+                        <td class="cat">Core Objectives</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM1.1</td>
+                        <td class="cat">Core Objectives</td>
+                        <td class="req">Ensure all ACS components are operational and communicating</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM1.2</td>
+                        <td class="cat">Core Objectives</td>
+                        <td class="req">Detect, log, and alert on faults, unauthorized access, abnormal behavior</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM1.3</td>
+                        <td class="cat">Core Objectives</td>
+                        <td class="req">Provide real-time and historical visibility for administrators & security teams
+                        </td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM1.4</td>
+                        <td class="cat">Core Objectives</td>
+                        <td class="req">Integrate with broader security infrastructure (video, alarms, SIEM)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">DM2</td>
+                        <td class="cat">Key Functional Requirements</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.1</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Continuously poll or receive events from connected devices</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.2.1</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Display device status (online/offline, healthy/faulty) in a central dashboard
+                        </td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.2.2</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Display device status on facility map</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.3</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Support ON-LINE mode for instant detection</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.4.1</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Log all device events: faults, configuration changes</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.4.2</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Log access attempts (granted/denied) & maintenance actions</td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.5</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Maintain detailed audit trails for compliance</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.6</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Notify administrators immediately on critical events</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.7</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Support multiple notification channels: email, SMS, IM</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.8</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Include detailed information in alerts</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.9.1</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Monitor device-specific metrics: power, connectivity, latency</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.9.2</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Monitor environmental metrics: temperature, humidity</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.10</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Compare metrics vs thresholds; trigger alerts</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.11</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Support standard protocols: SNMP, HTTP, RTSP, JSON-RPC, SQL, TLS, SNMPv3</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.12</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Integrate with video & intrusion detection systems</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.13</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Hierarchical monitoring (local/group/central supervisors)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.14</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Partition monitoring domains (by building/floor/department)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.15</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Maintain up-to-date inventory of ACS devices</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.16</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Auto-update inventory upon device changes (auto-discovery)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.17</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Automated remediation (reboot, reload) or actionable recommendations</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.18</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Track resolution and notify stakeholders when faults cleared</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.19</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Store monitoring data securely (prefer on-premises)</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM2.20</td>
+                        <td class="cat">Monitoring</td>
+                        <td class="req">Enforce access controls for monitoring interfaces & logs</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">DM3</td>
+                        <td class="cat">User Interface & Usability</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM3.1</td>
+                        <td class="cat">UI</td>
+                        <td class="req">Graphical Dashboard with drill-down and event logs</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM3.2</td>
+                        <td class="cat">UI</td>
+                        <td class="req">Map Integration: facility maps showing real-time states</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM3.3</td>
+                        <td class="cat">UI</td>
+                        <td class="req">Customizable views: role-based dashboards</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM3.4</td>
+                        <td class="cat">UI</td>
+                        <td class="req">Historical reporting: uptime, incidents, response times</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM3.5</td>
+                        <td class="cat">UI</td>
+                        <td class="req">Web interface: clear, user-friendly, easy reconfiguration</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">DM4</td>
+                        <td class="cat">Operational Considerations</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM4.1</td>
+                        <td class="cat">Operations</td>
+                        <td class="req">Rapid deployment: plug-and-play</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM4.2</td>
+                        <td class="cat">Operations</td>
+                        <td class="req">Minimal system impact: do not degrade ACS performance</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="id">DM4.3</td>
+                        <td class="cat">Operations</td>
+                        <td class="req">Comprehensive coverage: include edge & network infrastructure</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter">✓</td>
+                    </tr>
+
+                    <!-- NON-FUNCTIONAL, SECURITY, OTHER, EVOLUTION -->
+                    <tr>
+                        <td class="id">NF</td>
+                        <td class="cat">Non-Functional Requirements</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NF1</td>
+                        <td class="cat">Non-Functional</td>
+                        <td class="req">HA Support</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NF2</td>
+                        <td class="cat">Non-Functional</td>
+                        <td class="req">Fault Tolerance</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NF3</td>
+                        <td class="cat">Non-Functional</td>
+                        <td class="req">Node Isolation</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NF4</td>
+                        <td class="cat">Non-Functional</td>
+                        <td class="req">VMware Support</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">SE</td>
+                        <td class="cat">Security Requirements</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">SE1</td>
+                        <td class="cat">Security</td>
+                        <td class="req">Secure communications</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">SE2</td>
+                        <td class="cat">Security</td>
+                        <td class="req">RBAC</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">SE3</td>
+                        <td class="cat">Security</td>
+                        <td class="req">Secure access</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">OR</td>
+                        <td class="cat">Other Requirements</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR1</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Provide staging and lab environment in proposal</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR2</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Interface customization</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR3</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Self-operation</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR4</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Legacy support: SNMP / TFTP if CPE offers it</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR5</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Automatic classification</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR6</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Expose CPE info</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR7</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Task reporting</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">OR8</td>
+                        <td class="cat">Other</td>
+                        <td class="req">Multitenancy</td>
+                        <td class="iter">✓</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="id">EV</td>
+                        <td class="cat">Evolution & Roadmap</td>
+                        <td class="req"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">EV1</td>
+                        <td class="cat">Evolution</td>
+                        <td class="req">Portal Extensions</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+                    <tr>
+                        <td class="id">EV2</td>
+                        <td class="cat">Evolution</td>
+                        <td class="req">Scalability</td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                        <td class="iter"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <div class="legend">
+                <div class="chip"><span class="dot dot-i1"></span> I1 (Iteration 1)</div>
+                <div class="chip"><span class="dot dot-i2"></span> I2 (Iteration 2)</div>
+                <div class="chip"><span class="dot dot-i3"></span> I3 (Iteration 3)</div>
+                <div class="small" style="margin-left:auto">Tip: use the search box to filter rows. Click "Export CSV"
+                    to save the current table.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple search/filter
+        const filterBox = document.getElementById('filterBox');
+        filterBox.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            const rows = document.querySelectorAll('#reqTable tbody tr');
+            rows.forEach(r => {
+                const id = r.querySelector('td.id')?.textContent?.toLowerCase() || '';
+                const req = r.querySelector('td.req')?.textContent?.toLowerCase() || '';
+                const cat = r.querySelector('td.cat')?.textContent?.toLowerCase() || '';
+                const match = (!q) || id.includes(q) || req.includes(q) || cat.includes(q);
+                r.style.display = match ? '' : 'none';
+            });
+        });
+
+        // Toggle columns I1/I2/I3
+        function toggleColumn(col) {
+            const className = 'col-' + col;
+            const header = document.querySelectorAll('thead th.' + className);
+            const cells = document.querySelectorAll('tbody td.iter.' + col);
+            // if no explicit class on header, toggle by nth-child
+            // Find column index by header text fallback:
+            if (header.length === 0) {
+                const headers = document.querySelectorAll('thead th');
+                let idx = -1;
+                headers.forEach((h, i) => { if (h.textContent.trim() === col) idx = i; });
+                if (idx >= 0) {
+                    const allCells = document.querySelectorAll('#reqTable tr td:nth-child(' + (idx + 1) + ')');
+                    allCells.forEach(c => c.style.display = (c.style.display === 'none') ? '' : 'none');
+                }
+                return;
+            }
+            // toggle header + body cells with classes if exist
+            header.forEach(h => h.style.display = (h.style.display === 'none') ? '' : 'none');
+            document.querySelectorAll('tbody td').forEach(td => {
+                if (td.classList.contains(col)) {
+                    td.style.display = (td.style.display === 'none') ? '' : 'none';
+                }
+            });
+        }
+
+        // Export CSV for visible rows
+        function exportCSV() {
+            const rows = Array.from(document.querySelectorAll('#reqTable thead tr, #reqTable tbody tr'))
+                .filter(r => r.style.display !== 'none');
+            const csv = rows.map(r => {
+                const cols = Array.from(r.querySelectorAll('th,td')).map(c => {
+                    // replace newlines and commas
+                    return '"' + (c.textContent.trim().replace(/"/g, '""')) + '"';
+                });
+                return cols.join(',');
+            }).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'requirements_table.csv'; document.body.appendChild(a); a.click();
+            setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+        }
+    </script>
+</body>
+
+</html>
